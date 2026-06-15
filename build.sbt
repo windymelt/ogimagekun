@@ -11,7 +11,7 @@ lazy val root = (project in file("."))
     organization := "io.github.windymelt",
     name := "ogimagekun",
     version := "0.0.1-SNAPSHOT",
-    scalaVersion := "3.3.0",
+    scalaVersion := "3.3.8",
     libraryDependencies ++= Seq(
       "org.http4s" %% "http4s-ember-server" % Http4sVersion,
       "org.http4s" %% "http4s-ember-client" % Http4sVersion,
@@ -26,3 +26,5 @@ lazy val root = (project in file("."))
       case x => (assembly / assemblyMergeStrategy).value.apply(x)
     }
   )
+
+scalacOptions ++= Seq("-Yfuture-lazy-vals", "-java-output-version:11")
