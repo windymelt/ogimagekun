@@ -1,3 +1,5 @@
+ThisBuild / scalacOptions ++= Seq("-Yfuture-lazy-vals", "-java-output-version:11")
+
 val Http4sVersion = "0.23.17"
 val CirceVersion = "0.14.6"
 val MunitVersion = "0.7.29"
@@ -11,7 +13,7 @@ lazy val root = (project in file("."))
     organization := "io.github.windymelt",
     name := "ogimagekun",
     version := "0.0.1-SNAPSHOT",
-    scalaVersion := "3.3.0",
+    scalaVersion := "3.3.8",
     libraryDependencies ++= Seq(
       "org.http4s" %% "http4s-ember-server" % Http4sVersion,
       "org.http4s" %% "http4s-ember-client" % Http4sVersion,
@@ -26,3 +28,4 @@ lazy val root = (project in file("."))
       case x => (assembly / assemblyMergeStrategy).value.apply(x)
     }
   )
+
